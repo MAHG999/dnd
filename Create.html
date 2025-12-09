@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- dm.html -->
+<body>
+    <header class="topbar">
+      <h1>Panel del DM</h1>
+      <nav>
+        <button data-tab="armas">Armas</button>
+        <button data-tab="armaduras">Armaduras</button>
+        <button data-tab="hechizos">Hechizos</button>
+        <button data-tab="juramentos">Juramentos</button>
+        <button data-tab="npc">NPC / Personajes</button>
+      </nav>
+    </header>
+  
+    <main>
+      <!-- TAB ARMAS -->
+      <section id="tab-armas" class="tab active">
+        <h2>Armas</h2>
+        <form id="form-arma">
+          <input type="hidden" name="idArma" />
+          <label>Tipo de arma
+            <input name="tipoArma" required />
+          </label>
+          <label>Daño
+            <input name="dano" placeholder="1d8 cortante" required />
+          </label>
+          <label>Intento de ataque
+            <input name="intentoAtaque" placeholder="+7 al ataque" />
+          </label>
+          <label>Habilidades
+            <textarea name="habilidades"></textarea>
+          </label>
+          <label>Lore
+            <textarea name="lore"></textarea>
+          </label>
+          <button type="submit">Guardar arma</button>
+        </form>
+  
+        <h3>Listado de armas</h3>
+        <table id="tabla-armas">
+          <thead>
+            <tr>
+              <th>ID</th><th>Tipo</th><th>Daño</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+  
+      <!-- Las otras tabs (armaduras, hechizos, juramentos, npc) repiten el patrón:
+           formulario + tabla -->
+    </main>
+  
+    <script src="dm.js"></script>
+  </body>
+  </html>

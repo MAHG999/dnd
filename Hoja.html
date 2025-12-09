@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hoja de Personaje – Absalón Darkblade</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Librería SheetJS para leer Excel en el navegador -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Hoja de Personaje – Dashboard</h1>
+    <div class="file-input-wrapper">
+      <label for="excelFile" class="btn">
+        Cargar Excel (.xlsx)
+      </label>
+      <input type="file" id="excelFile" accept=".xlsx,.xls" />
+      <span id="fileName" class="file-name">Ningún archivo seleccionado</span>
+    </div>
+  </header>
+
+  <main class="sheet-layout">
+    <!-- COLUMNA IZQUIERDA -->
+    <section class="sheet-column">
+      <!-- Info general -->
+      <section class="card card-main">
+        <h2 id="nombre-personaje">ABSALÓN DARKBLADE</h2>
+        <p class="subtitle" data-field="ClaseNivel">Paladín 10</p>
+
+        <div class="info-grid">
+          <div>
+            <span class="label">Raza</span>
+            <span class="value" data-field="Raza"></span>
+          </div>
+          <div>
+            <span class="label">Alineamiento</span>
+            <span class="value" data-field="Alineamiento"></span>
+          </div>
+          <div>
+            <span class="label">Experiencia</span>
+            <span class="value" data-field="Experiencia"></span>
+          </div>
+          <div>
+            <span class="label">Inspiración</span>
+            <span class="value" data-field="Inspiracion"></span>
+          </div>
+          <div>
+            <span class="label">Competencia</span>
+            <span class="value" data-field="Competencia"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CA e intento -->
+      <section class="card">
+        <h3>Clase de Armadura (CA)</h3>
+        <div class="ac-grid">
+          <div>
+            <span class="label">Base</span>
+            <span class="value big" data-field="CA_Base"></span>
+          </div>
+          <div>
+            <span class="label">Total</span>
+            <span class="value big" data-field="CA_Total"></span>
+          </div>
+          <div>
+            <span class="label">Intento ataque</span>
+            <span class="value big" data-field="IntentoAtaque"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Características -->
+      <section class="card">
+        <h3>Características</h3>
+        <div class="attributes-grid">
+          <div>
+            <span class="attr-name">Fuerza</span>
+            <span class="attr-value" data-field="Fuerza"></span>
+          </div>
+          <div>
+            <span class="attr-name">Destreza</span>
+            <span class="attr-value" data-field="Destreza"></span>
+          </div>
+          <div>
+            <span class="attr-name">Constitución</span>
+            <span class="attr-value" data-field="Constitucion"></span>
+          </div>
+          <div>
+            <span class="attr-name">Inteligencia</span>
+            <span class="attr-value" data-field="Inteligencia"></span>
+          </div>
+          <div>
+            <span class="attr-name">Sabiduría</span>
+            <span class="attr-value" data-field="Sabiduria"></span>
+          </div>
+          <div>
+            <span class="attr-name">Carisma</span>
+            <span class="attr-value" data-field="Carisma"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Armas (básico: nombres) -->
+      <section class="card">
+        <h3>Armas</h3>
+        <table class="weapons-table">
+          <thead>
+            <tr>
+              <th>Arma</th>
+              <th>Bono</th>
+              <th>Daño</th>
+              <th>Detalles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-field="Arma1_Nombre"></td>
+              <td data-field="Arma1_Bono"></td>
+              <td data-field="Arma1_Danio"></td>
+              <td data-field="Arma1_Detalles"></td>
+            </tr>
+            <tr>
+              <td data-field="Arma2_Nombre"></td>
+              <td data-field="Arma2_Bono"></td>
+              <td data-field="Arma2_Danio"></td>
+              <td data-field="Arma2_Detalles"></td>
+            </tr>
+            <tr>
+              <td data-field="Arma3_Nombre"></td>
+              <td data-field="Arma3_Bono"></td>
+              <td data-field="Arma3_Danio"></td>
+              <td data-field="Arma3_Detalles"></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <!-- COLUMNA DERECHA -->
+    <section class="sheet-column">
+      <!-- Tiradas de salvación -->
+      <section class="card">
+        <h3>Tiradas de salvación</h3>
+        <div class="saves-grid">
+          <div>
+            <span class="label">Fuerza</span>
+            <span class="value" data-field="TS_Fuerza"></span>
+          </div>
+          <div>
+            <span class="label">Destreza</span>
+            <span class="value" data-field="TS_Destreza"></span>
+          </div>
+          <div>
+            <span class="label">Constitución</span>
+            <span class="value" data-field="TS_Constitucion"></span>
+          </div>
+          <div>
+            <span class="label">Inteligencia</span>
+            <span class="value" data-field="TS_Inteligencia"></span>
+          </div>
+          <div>
+            <span class="label">Sabiduría</span>
+            <span class="value" data-field="TS_Sabiduria"></span>
+          </div>
+          <div>
+            <span class="label">Carisma</span>
+            <span class="value" data-field="TS_Carisma"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Habilidades -->
+      <section class="card">
+        <h3>Habilidades</h3>
+        <div class="skills-grid">
+          <div><span>Acrobacias</span><span data-field="Acrobacias"></span></div>
+          <div><span>Atletismo</span><span data-field="Atletismo"></span></div>
+          <div><span>C. Arcano</span><span data-field="Arcano"></span></div>
+          <div><span>Engaño</span><span data-field="Engaño"></span></div>
+          <div><span>Historia</span><span data-field="Historia"></span></div>
+          <div><span>Interpretación</span><span data-field="Interpretacion"></span></div>
+          <div><span>Intimidación</span><span data-field="Intimidacion"></span></div>
+          <div><span>Investigación</span><span data-field="Investigacion"></span></div>
+          <div><span>Juego de manos</span><span data-field="JuegoDeManos"></span></div>
+          <div><span>Medicina</span><span data-field="Medicina"></span></div>
+          <div><span>Naturaleza</span><span data-field="Naturaleza"></span></div>
+          <div><span>Percepción</span><span data-field="Percepcion"></span></div>
+          <div><span>Perspicacia</span><span data-field="Perspicasia"></span></div>
+          <div><span>Persuasión</span><span data-field="Persuasion"></span></div>
+          <div><span>Religión</span><span data-field="Religion"></span></div>
+          <div><span>Sigilo</span><span data-field="Sigilo"></span></div>
+          <div><span>Supervivencia</span><span data-field="Supervivencia"></span></div>
+          <div><span>Trato con animales</span><span data-field="TratoAnimales"></span></div>
+        </div>
+      </section>
+
+      <!-- Conjuros (por ahora manual, o de otra hoja si luego lo mapeamos) -->
+      <section class="card">
+        <h3>Conjuros</h3>
+        <ul class="spells-list">
+          <li data-field="Conjuro1"></li>
+          <li data-field="Conjuro2"></li>
+          <li data-field="Conjuro3"></li>
+          <li data-field="Conjuro4"></li>
+          <li data-field="Conjuro5"></li>
+        </ul>
+      </section>
+
+      <!-- Ilustración -->
+      <section class="card card-portrait">
+        <h3>Ilustración</h3>
+        <!-- Usa la imagen que subiste de Absalón -->
+        <img src="absolon.png" alt="Absalón Darkblade" />
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

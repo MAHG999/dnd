@@ -1,0 +1,75 @@
+<!-- player.html -->
+<body>
+  <header class="topbar">
+    <h1>Panel de Jugador</h1>
+  </header>
+
+  <main class="wizard">
+    <!-- PASO 1: Datos básicos -->
+    <section class="step active" id="step-1">
+      <h2>1. Datos básicos</h2>
+      <form id="form-basico">
+        <label>Nombre del personaje
+          <input name="nombrePersonaje" required />
+        </label>
+
+        <label>Raza
+          <select name="idRaza" id="sel-raza" required></select>
+        </label>
+
+        <label>Clase principal
+          <select name="idClase" id="sel-clase" required></select>
+        </label>
+
+        <label>Nivel
+          <input type="number" name="nivel" min="1" max="20" value="1" required />
+        </label>
+
+        <label>Alineamiento
+          <input name="alineamiento" placeholder="Legal bueno, Caótico neutral, etc." />
+        </label>
+
+        <button type="button" id="to-step-2">Siguiente: Características</button>
+      </form>
+    </section>
+
+    <!-- PASO 2: Características -->
+    <section class="step" id="step-2">
+      <h2>2. Características</h2>
+      <form id="form-caracteristicas">
+        <div class="grid-6">
+          <label>Fuerza <input type="number" name="fuerza" min="1" max="20" required /></label>
+          <label>Destreza <input type="number" name="destreza" min="1" max="20" required /></label>
+          <label>Constitución <input type="number" name="constitucion" min="1" max="20" required /></label>
+          <label>Inteligencia <input type="number" name="inteligencia" min="1" max="20" required /></label>
+          <label>Sabiduría <input type="number" name="sabiduria" min="1" max="20" required /></label>
+          <label>Carisma <input type="number" name="carisma" min="1" max="20" required /></label>
+        </div>
+
+        <button type="button" id="back-1">Atrás</button>
+        <button type="button" id="to-step-3">Siguiente: Equipo y hechizos</button>
+      </form>
+    </section>
+
+    <!-- PASO 3: Equipo y hechizos -->
+    <section class="step" id="step-3">
+      <h2>3. Equipo y hechizos</h2>
+
+      <div class="dual-columns">
+        <div>
+          <h3>Armas disponibles</h3>
+          <select id="sel-armas" multiple size="8"></select>
+        </div>
+        <div>
+          <h3>Hechizos disponibles</h3>
+          <select id="sel-hechizos" multiple size="8"></select>
+        </div>
+      </div>
+
+      <button type="button" id="back-2">Atrás</button>
+      <button type="button" id="save-personaje">Guardar personaje</button>
+    </section>
+  </main>
+
+  <script src="player.js"></script>
+</body>
